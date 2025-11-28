@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nature For The Future</title>
+  <meta name="description" content="Nature For The Future — community site for conservation, education and eco-assessment." />
+  <style>
+    :root{
+      --accent: #0a781c;
+      --accent-2: #099239;
+      --bg: #ffffff;
+      --card: #1ad545;
+      --muted: #000000;
+      --maxw: 1100px;
+      font-family: Arial, Helvetica, sans-serif,
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#083823;line-height:1.45}
+    .container{max-width:var(--maxw);margin:0 auto;padding:20px}
+
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;position:sticky;top:0;z-index:50}
+    header .container{display:flex;align-items:center;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800}
+    nav{margin-left:auto}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center}
+    nav a{color:white;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;display:block}
+    nav a:hover{background:rgba(255,255,255,0.12)}
+
+    main{padding:28px 0}
+    /* HERO */
+    .hero{
+      width:100%;
+      border-radius:14px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:18px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .hero-left{
+      padding:28px;
+      background:linear-gradient(180deg, rgba(42,122,74,0.06), rgba(27,107,59,0.02));
+    }
+    .hero-left h1{margin:0 0 12px;font-size:30px}
+    .hero-left p.lead{margin:0 0 16px;color:var(--muted)}
+    .cta{display:inline-block;padding:10px 14px;background:var(--accent);color:white;border-radius:10px;text-decoration:none;font-weight:700;margin-right:8px}
+    .alt-cta{background:#fff;color:var(--accent);border:2px solid var(--accent);padding:8px 12px}
+
+    .hero-right{padding:0}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .hero-grid img{width:100%;height:140px;object-fit:cover;display:block}
+
+    /* cards */
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 28px rgba(8,20,15,0.04)}
+    .card h3{margin:0 0 8px}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px;display:block}
+
+    /* sections */
+    section{display:none}
+    section.active{display:block}
+
+    /* team */
+    .team-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+    .member{flex:1 1 220px;background:var(--card);padding:12px;border-radius:10px;text-align:left}
+    .member h3{margin:6px 0 2px}
+
+    /* assessment */
+    .quiz{padding:12px}
+    .question{margin-bottom:10px}
+    input[type="radio"]{margin-right:8px}
+
+    /* calculators buttons/tags */
+    .tag-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .tag{background:var(--accent);color:white;border:none;padding:8px 12px;border-radius:20px;cursor:pointer}
+    .tag.secondary{background:#e9f4ec;color:var(--accent);border:1px solid var(--accent)}
+
+    /* contact */
+    form{display:grid;gap:8px}
+    input,textarea,select,button{padding:10px;border-radius:8px;border:1px solid #e6efe8;font-size:1rem}
+    textarea{min-height:100px;resize:vertical}
+    button{background:var(--accent);color:white;border:none;cursor:pointer}
+
+    footer{background:var(--accent-2);color:white;padding:18px 0;margin-top:22px}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">NF</div>
+        <div>
+          <div style="font-weight:800">Nature For The Future</div>
+          <div style="font-size:0.85rem;color:rgba(255,255,255,0.9)">Protect • Restore • Inspire</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a onclick="showSection('home')">Home</a></li>
+          <li><a onclick="showSection('purpose')">Purpose</a></li>
+          <li><a onclick="showSection('about')">About Us</a></li>
+          <li><a onclick="showSection('resources')">Resources</a></li>
+          <li><a onclick="showSection('events')">Events</a></li>
+          <li><a onclick="showSection('assessment')">Assessment</a></li>
+          <li><a onclick="showSection('contact')">Contact</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="active">
+      <div class="hero" role="banner" aria-label="Nature For The Future hero">
+        <div class="hero-left">
+          <h1>Protecting Nature — For Our Future</h1>
+          <p class="lead">Join our community restoring habitats, protecting wildlife, and creating sustainable neighborhoods. Small actions add up — start today.</p>
+          <a class="cta" onclick="showSection('events')">Find Events</a>
+          <a class="cta alt-cta" onclick="showSection('resources')">Learn How</a>
+
+          <div class="grid-3" style="margin-top:16px">
+            <div class="card">
+              <h3>Conservation Priority</h3>
+              <p class="muted">Protecting habitats, restoring waterways, and preventing illegal hunting are our top priorities.</p>
+            </div>
+            <div class="card">
+              <h3>Wildlife & Biodiversity</h3>
+              <p class="muted">Support pollinators and native species by planting local plants and reducing pesticide use.</p>
+            </div>
+            <div class="card">
+              <h3>Community Action</h3>
+              <p class="muted">Volunteer for cleanups, tree-planting, and educational workshops to make a local difference.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-grid" aria-hidden="false">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt="Lush forest trees">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="Wild animal">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=60" alt="Bird in nature">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=60" alt="Volunteers planting trees">
+            <img src="bik.jfif">
+            <img src="bt.jfif">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery" aria-hidden="false" style="margin-top:14px">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=60" alt="Forest path">
+        <img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=1000&q=60" alt="River conservation">
+        <img src="bik.jfif">
+        <img src="bg.jfif">
+      </div>
+    </section>
+
+    <!-- PURPOSE -->
+    <section id="purpose">
+      <h2>Our Purpose</h2>
+      <p class="muted">Our purpose is to maintain and reserve the nature for the future generations.</p>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><h3>Educate</h3><p class="muted">Resources and guides for schools and households.</p></div>
+        <div class="card"><h3>Act</h3><p class="muted">Organized cleanups, planting days and recycling drives.</p></div>
+        <div class="card"><h3>Measure</h3><p class="muted">Assessments to track personal impact and progress.</p></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p class="muted">We are a volunteer-led group combining environmental science, community organizing and local partnership to deliver measurable impact.</p>
+      <div class="team-grid">
+        
+<div class="member card">
+          <h3>CYIZA ROBERT</h3>
+          <div style="color:var(--muted);font-weight:700">Community Lead</div>
+          <p class="muted">chief of nature.</p>
+        </div>
+
+        <div class="member card">
+          <h3>CELINE</h3>
+          <div style="color:var(--muted);font-weight:700">Design & Outreach</div>
+          <p class="muted">Creates visual guides, materials and campaigns.</p>
+        </div>
+        <div class="member card">
+          <h3>UMUTESI LANIA</h3>
+          <div style="color:var(--muted);font-weight:700">Content & Education</div>
+          <p class="muted">Writes tips, school materials and community messages.</p>
+        </div>
+        <div class="member card">
+          <h3>MPANO KEVIN</h3>
+          <div style="color:var(--muted);font-weight:700">Community Outreach</div>
+          <p class="muted">Responsible for coordinating volunteers and events.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <h2>Resources</h2>
+      <p class="muted">Practical guides to conserve water, reduce waste, make wildlife-friendly gardens and plant native species.</p>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><h3>Water Conservation</h3><p class="muted">Simple ways to save water at home and school.</p></div>
+        <div class="card"><h3>Reduce & Reuse</h3><p class="muted">Tips to cut single-use plastics and reuse items.</p></div>
+        <div class="card"><h3>Native Gardening</h3><p class="muted">How to choose native plants to support pollinators.</p></div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events">
+      <h2>Events & Volunteering</h2>
+      <p class="muted">Join cleanup drives, tree planting days and workshops near you. Sign up below to get event notices.</p>
+      <div class="card" style="margin-top:12px">
+        <h3>Upcoming</h3>
+        <ul style="text-align:left;color:var(--muted)">
+          <li>Community River Cleanup — Sat, Dec 6</li>
+          <li>Tree Planting Day — Sun, Dec 14</li>
+          <li>Composting Workshop — Sat, Jan 10</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ASSESSMENT (Quiz + Simple & Scientific Calculators) -->
+    <section id="assessment">
+      <h2>Eco-Assessment & Calculators</h2>
+      <div class="card quiz" style="margin-top:12px">
+        <p class="muted">Choose between a short quiz to get personalised tips or use the calculators for quick math.</p>
+
+        <div class="tag-bar" role="tablist" aria-label="Assessment tabs">
+          <button class="tag" onclick="showTab('quiz')">Quiz</button>
+          <button class="tag secondary" onclick="showTab('simple')">Simple Calculator</button>
+          <button class="tag secondary" onclick="showTab('scientific')">Scientific Calculator</button>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="tab-quiz" style="display:block">
+          <div id="questions"></div>
+          <div style="margin-top:10px">
+            <button onclick="finishQuiz()">Submit Assessment</button>
+          </div>
+          <div id="quiz-result" style="margin-top:12px;font-weight:700"></div>
+        </div>
+
+        <!-- SIMPLE CALC -->
+        <div id="tab-simple" style="display:none">
+          <h3>Simple Calculator</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <input id="s-num1" placeholder="Number 1" />
+            <input id="s-num2" placeholder="Number 2" />
+            <select id="s-op"><option value="+">+</option><option value="-">-</option><option value="*">×</option><option value="/">÷</option></select>
+            <button onclick="simpleCalc()">Calculate</button>
+          </div>
+          <div id="s-result" style="margin-top:8px;font-weight:700;color:var(--muted)"></div>
+        </div>
+
+        <!-- SCIENTIFIC CALC -->
+        <div id="tab-scientific" style="display:none">
+          <h3>Scientific Calculator</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+            <input id="sc-input" placeholder="Enter number or expression (e.g. 2.5 or 3+4*2)" />
+            <select id="sc-func">
+              <option value="none">evaluate expression</option>
+              <option value="sin">sin(x)</option>
+              <option value="cos">cos(x)</option>
+              <option value="tan">tan(x)</option>
+              <option value="log">log10(x)</option>
+              <option value="ln">ln(x)</option>
+              <option value="pow2">x²</option>
+              <option value="sqrt">√x</option>
+            </select>
+            <button onclick="scientificCalc()">Compute</button>
+          </div>
+          <div id="sc-result" style="margin-top:8px;font-weight:700;color:var(--muted)"></div>
+          <div style="margin-top:10px;color:var(--muted);font-size:0.9rem">Note: expression evaluator accepts numbers, + - * / ( ) ^ and E (scientific notation). Use ^ for exponent (e.g. 2^3).</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="contact-form" onsubmit="submitContact(event)">
+          <input id="name" name="name" placeholder="Your name" required />
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <select id="subject" name="subject">
+            <option>General</option><option>Volunteer</option><option>Partnership</option>
+          </select>
+          <textarea id="message" name="message" placeholder="Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+        <p id="contact-feedback" style="color:var(--muted);margin-top:8px"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>© <span id="year"></span> Nature For The Future</div>
+      <div style="color:rgb(24, 24, 13)">Email:laniaumutesi@gmail.com</div>
+
+    </div>
+
+  </footer>
+
+  <script>
+    // helper: show section
+    function showSection(id){
+      document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+      var t = document.getElementById(id);
+      if(t) t.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+      // reset to quiz tab when opening assessment
+      if(id === 'assessment') showTab('quiz');
+    }
+
+    // tabs inside assessment
+    function showTab(tab){
+      document.getElementById('tab-quiz').style.display = (tab === 'quiz') ? 'block' : 'none';
+      document.getElementById('tab-simple').style.display = (tab === 'simple') ? 'block' : 'none';
+      document.getElementById('tab-scientific').style.display = (tab === 'scientific') ? 'block' : 'none';
+    }
+
+    // contact demo
+    function submitContact(e){
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var msg = document.getElementById('message').value.trim();
+      var fb = document.getElementById('contact-feedback');
+      if(!name || !email || !msg){ fb.textContent = 'Please fill all fields.'; return }
+      fb.textContent = 'Thanks ' + name.split(' ')[0] + '! Your message has been received (demo).';
+      e.target.reset();
+    }
+
+    // --- Quiz data & functions ---
+    var quizQuestions = [
+      {q: 'How often do you use single-use plastic bottles?', a:['Always','Sometimes','Rarely/never'], s:[0,1,2]},
+      {q: 'Do you separate recyclables from general waste?', a:['No','Sometimes','Yes'], s:[0,1,2]},
+      {q: 'How do you travel short trips (under 5km)?', a:['Car','Public transport/motorbike','Bicycle/walk'], s:[0,1,2]},
+      {q: 'Do you conserve water (shorter showers, fix leaks)?', a:['No','Sometimes','Yes'], s:[0,1,2]},
+      {q: 'Do you buy local or sustainably produced products when possible?', a:['Never','Sometimes','Often'], s:[0,1,2]}
+    ];
+
+    function buildQuiz(){
+      var container = document.getElementById('questions');
+      container.innerHTML = '';
+      quizQuestions.forEach(function(it, idx){
+        var div = document.createElement('div');
+        div.className = 'question';
+        var qtitle = document.createElement('div');
+        qtitle.style.fontWeight = 700;
+        qtitle.textContent = (idx+1) + '. ' + it.q;
+        div.appendChild(qtitle);
+        it.a.forEach(function(opt,i){
+          var label = document.createElement('label');
+          label.style.display = 'block';
+          label.style.marginTop = '6px';
+          var input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'q' + idx;
+          input.value = i;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(' ' + opt));
+          div.appendChild(label);
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function finishQuiz(){
+      var total = 0, answered = 0;
+      quizQuestions.forEach(function(it, idx){
+        var els = document.getElementsByName('q' + idx);
+        for(var i=0;i<els.length;i++){
+          if(els[i].checked){ total += it.s[parseInt(els[i].value)]; answered++; break; }
+        }
+      });
+      var resultEl = document.getElementById('quiz-result');
+      if(answered !== quizQuestions.length){ resultEl.textContent = 'Please answer all questions.'; return; }
+      var max = quizQuestions.length * 2;
+      var pct = Math.round((total / max) * 100);
+      var level = 'Beginner', tips = ['Try small changes: carry a reusable bottle, separate recyclables, walk short trips.'];
+      if(pct >= 75){ level = 'Eco Champion'; tips = ['Excellent — keep leading and consider volunteering for events.']; }
+      else if(pct >= 45){ level = 'Getting Greener'; tips = ['Good progress — add composting and energy-saving steps.']; }
+      resultEl.innerHTML = 'Score: ' + total + ' / ' + max + ' (' + pct + '%).<br>Level: ' + level + '.<br><div style="margin-top:8px;color:var(--muted)">' + tips.join(' ') + '</div>';
+      resultEl.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    // --- Simple calculator ---
+    function simpleCalc(){
+      var n1 = parseFloat(document.getElementById('s-num1').value);
+      var n2 = parseFloat(document.getElementById('s-num2').value);
+      var op = document.getElementById('s-op').value;
+      var out = document.getElementById('s-result');
+      if(isNaN(n1) || isNaN(n2)){ out.textContent = 'Enter both numbers.'; return; }
+      var res;
+      if(op === '+') res = n1 + n2;
+      else if(op === '-') res = n1 - n2;
+      else if(op === '*') res = n1 * n2;
+      else if(op === '/') res = (n2 === 0) ? 'Cannot divide by zero' : n1 / n2;
+      out.textContent = 'Result: ' + res;
+    }
+
+    // --- Scientific calculator ---
+    // This evaluator allows safe characters only (digits, operators, parentheses, ., ^, e/E)
+    function scientificCalc(){
+      var val = document.getElementById('sc-input').value.trim();
+      var func = document.getElementById('sc-func').value;
+      var out = document.getElementById('sc-result');
+      if(func === 'none'){
+        // evaluate expression safely
+        if(!/^[0-9\.\+\-\*\/\(\)\s\^eE]+$/.test(val)){ out.textContent = 'Invalid expression characters.'; return; }
+        try{
+          // replace ^ with ** for exponent if present
+
+
+
+
+  var expr = val.replace(/\^/g, '**');
+          // evaluate with Function in restricted manner
+          var res = Function('"use strict";return (' + expr + ')')();
+          out.textContent = 'Result: ' + res;
+        } catch(e){ out.textContent = 'Invalid expression'; }
+        return;
+      }
+      var x = parseFloat(val);
+      if(isNaN(x)){ out.textContent = 'Enter a number in the input.'; return; }
+      var r;
+      try{
+        if(func === 'sin') r = Math.sin(x);
+        else if(func === 'cos') r = Math.cos(x);
+        else if(func === 'tan') r = Math.tan(x);
+        else if(func === 'log') r = Math.log10(x);
+        else if(func === 'ln') r = Math.log(x);
+        else if(func === 'pow2') r = Math.pow(x,2);
+        else if(func === 'sqrt') r = Math.sqrt(x);
+        out.textContent = 'Result: ' + (Number.isFinite(r) ? r : 'Error');
+      } catch(e){ out.textContent = 'Computation error'; }
+    }
+
+
+
+
+    // set year and initialize
+    document.getElementById('year').textContent = new Date().getFullYear();
+    buildQuiz();
+  </script>
+</body>
+</html>
